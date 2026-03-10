@@ -23,4 +23,17 @@ public class GlobalExceptionHandler {
         }
         return ResponseEntity.badRequest().body(errors);
     }
+
+    @ExceptionHandler(BookingConflictException.class)
+        public ResponseEntity<String> handleConflict(BookingConflictException ex){
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(BookingNotFound.class)
+    public ResponseEntity<String> handleConflict(BookingNotFound ex){
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+    }
+
+
+
 }
