@@ -1,9 +1,6 @@
 package atu.ie.oop_exam_summer_50.Model;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -13,26 +10,23 @@ public class Book {
     private long id;
 
     @PositiveOrZero(message = "Must enter a number >= 0")
-    public int roomNumber;
+    @NotEmpty(message = "Must enter a room number")
+    private int roomNumber;
 
+    @NotEmpty(message = "Must enter a email")
     @Email(message = "Must enter a valid email")
-    public String studentEmail;
+    private String studentEmail;
 
-    @NotBlank(message = "Must enter a date")
-    public String bookingDate;
 
-    @PositiveOrZero(message = "Must enter a hour >= 0")
-    public int startHour;
+    @NotNull(message = "Must enter a date")
+    private String bookingDate;
 
-    @Positive(message = "Must enter a hour > 0")
-    public int durationHours;
+    @Min(value=0,message = "Value too low for start hour")
+    @Max(value=23,message = "Value too high for start hour")
+    private int startHour;
 
-    public Book() {
-        roomNumber = 0;
-        studentEmail = "";
-        bookingDate = "";
-        startHour = 0;
-        durationHours = 0;
-    }
+    @Min(value=1,message = "Value too low for duration")
+    @Max(value=24,message = "Value too high for duration")
+    private int durationHours;
 
 }

@@ -21,16 +21,9 @@ public class BookController {
 
     @PostMapping("/create")
     public ResponseEntity<?> createBook(@Valid @RequestBody Book book) {
-        for (Book compare : bookService.getBookings()) {
-            if (Objects.equals(compare.getBookingDate(), book.getBookingDate()) & compare.getStartHour() == book.getStartHour() & compare.getRoomNumber() == book.getRoomNumber()) {
-                String er = "This room is already in use for this specific time, please pick another room or time";
-                return ResponseEntity.badRequest().body(er);
-            }
-        }
-        bookService.addRoom(book);
-        return new ResponseEntity<>(book, HttpStatus.OK);
+        Book save = bookService.addRoom(book);
+        return ResponseEntity.status(HttpStatus.CREATED).body(save);
     }
-
 
 
     @GetMapping("/Show")
@@ -39,20 +32,7 @@ public class BookController {
     }
 
     @GetMapping("/show/{id}")
-    public ResponseEntity<?> showBook(@PathVariable long id){
-        Book certainBook = null;
-        int check =0;
-        for (Book book : bookService.getBookings()) {
-            if (book.getId() == id) {
-                certainBook=book;
-                check = 1;
-                break;
-            }
-        }
-        if(check==0){
-            String er = "Id doesnt exist";
-            return ResponseEntity.badRequest().body(er);
-        }
-        return new ResponseEntity<>(certainBook,HttpStatus.OK);
+    public ResponseEntity<Book> showBook(@PathVariable long id){
+        return ResponseEntity.ok(bookService.getBookById(id));
     }
 }
